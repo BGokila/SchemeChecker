@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheme Finder — Find scholarships and schemes you qualify for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A4A;
+    --ink-soft:#2E3A5C;
+    --paper:#F7F5F0;
+    --paper-raised:#FFFFFF;
+    --slate:#4A5468;
+    --slate-light:#7A8296;
+    --gold:#E8A83C;
+    --gold-deep:#C98A1F;
+    --green:#2F7D5E;
+    --green-bg:#E7F1EC;
+    --rule:#DAD5C8;
+    --rule-dark:#C7C1B1;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Lora',serif;}
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    border-bottom:1px solid var(--rule);
+    padding:28px 24px 24px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .eyebrow-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:'Lora',serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.2px;
+    color:var(--ink);
+  }
+  .brand span{color:var(--gold-deep);}
+  .tagline{
+    color:var(--slate);
+    font-size:14px;
+    margin-top:2px;
+  }
+  .stat-strip{
+    display:flex;
+    gap:28px;
+    margin-top:18px;
+    font-size:13px;
+    color:var(--slate);
+    flex-wrap:wrap;
+  }
+  .stat-strip b{
+    color:var(--ink);
+    font-family:'Lora',serif;
+    font-size:20px;
+    display:block;
+    line-height:1.1;
+  }
+
+  main{max-width:920px;margin:0 auto;padding:40px 24px 80px;}
+
+  /* ---------- Intro ---------- */
+  .intro h1{
+    font-size:32px;
+    font-weight:600;
+    line-height:1.25;
+    margin:0 0 10px;
+    max-width:16ch;
+  }
+  .intro p{
+    color:var(--slate);
+    font-size:16px;
+    max-width:60ch;
+    margin:0 0 32px;
+  }
+
+  /* ---------- Form ---------- */
+  .form-card{
+    background:var(--paper-raised);
+    border:1px solid var(--rule);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .form-card h2{
+    font-size:15px;
+    font-weight:600;
+    margin:0 0 24px;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    text-transform:none;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:14px;
+  }
+  .field-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 24px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .field .hint{font-size:12px;color:var(--slate-light);font-weight:400;}
+  select, input[type=number], input[type=text]{
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    padding:10px 12px;
+    border:1px solid var(--rule-dark);
+    border-radius:var(--radius);
+    background:var(--paper-raised);
+    color:var(--ink);
+  }
+  select:focus, input:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+    border-color:var(--gold-deep);
+  }
+  .checkbox-row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:2px;
+  }
+  .checkbox-row label{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .checkbox-row input{width:16px;height:16px;accent-color:var(--gold-deep);}
+
+  .submit-row{
+    margin-top:28px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  button.primary{
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:13px 26px;
+    font-size:14.5px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button.primary:hover{background:var(--ink-soft);}
+  button.primary:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
+  .reset-link{
+    background:none;border:none;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    color:var(--slate);
+    text-decoration:underline;
+    cursor:pointer;
+    padding:0;
+  }
+
+  /* ---------- Results ---------- */
+  #results-section{margin-top:48px;display:none;}
+  .results-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:14px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .results-header h2{
+    font-size:20px;
+    margin:0;
+    font-weight:600;
+  }
+  .results-count{
+    font-size:13px;
+    color:var(--slate);
+  }
+
+  .scheme{
+    padding:24px 0;
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:6px 20px;
+  }
+  .scheme:last-child{border-bottom:none;}
+  .scheme-name{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:18px;
+    margin:0;
+    grid-column:1;
+  }
+  .scheme-amount{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--green);
+    background:var(--green-bg);
+    padding:5px 10px;
+    border-radius:var(--radius);
+    align-self:start;
+    white-space:nowrap;
+    grid-column:2;
+  }
+  .scheme-meta{
+    grid-column:1 / -1;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    color:var(--slate-light);
+    margin-top:2px;
+  }
+  .scheme-desc{
+    grid-column:1 / -1;
+    font-size:14.5px;
+    color:var(--slate);
+    margin:8px 0 0;
+    max-width:70ch;
+  }
+  .scheme-why{
+    grid-column:1 / -1;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    padding-left:14px;
+    border-left:2px solid var(--gold);
+  }
+  .scheme-actions{
+    grid-column:1 / -1;
+    margin-top:12px;
+  }
+  .scheme-actions a{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold-deep);
+    padding-bottom:2px;
+  }
+  .scheme-actions a:hover{color:var(--gold-deep);}
+
+  .empty-state{
+    padding:48px 0;
+    text-align:left;
+  }
+  .empty-state h3{
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .empty-state p{
+    color:var(--slate);
+    font-size:14.5px;
+    max-width:52ch;
+    margin:0;
+  }
+
+  .close-matches{
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px dashed var(--rule-dark);
+  }
+  .close-matches h3{
+    font-size:14px;
+    font-weight:600;
+    color:var(--slate);
+    margin:0 0 4px;
+    font-family:'Inter',sans-serif;
+  }
+  .close-matches .hint{font-size:13px;color:var(--slate-light);margin:0 0 16px;}
+  .close-scheme{
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:14px;
+  }
+  .close-scheme:last-child{border-bottom:none;}
+  .close-scheme .name{font-weight:600;font-family:'Lora',serif;font-size:15.5px;}
+  .close-scheme .reason{color:var(--slate);font-size:13px;margin-top:3px;}
+
+  footer{
+    max-width:920px;
+    margin:0 auto;
+    padding:24px;
+    border-top:1px solid var(--rule);
+    font-size:12.5px;
+    color:var(--slate-light);
+  }
+
+  @media (max-width:640px){
+    .field-grid{grid-template-columns:1fr;}
+    .intro h1{font-size:26px;max-width:none;}
+    .form-card{padding:22px;}
+    .scheme{grid-template-columns:1fr;}
+    .scheme-amount{grid-column:1;justify-self:start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow-row">
+    <div>
+      <div class="brand">Scheme<span>Finder</span></div>
+      <div class="tagline">Find the scholarships and government schemes you actually qualify for.</div>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div><b id="stat-total">—</b>schemes in the list</div>
+    <div><b>0 ₹</b>application fee, always</div>
+    <div><b>2 min</b>to check eligibility</div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Most students miss schemes they'd already qualify for.</h1>
+    <p>Answer a few questions once. We'll match you against real Indian central and Tamil Nadu state scholarship schemes and show exactly why you qualify — or how close you are.</p>
+  </div>
+
+  <form class="form-card" id="scheme-form">
+    <h2>Tell us about you</h2>
+    <div class="field-grid">
+
+      <div class="field">
+        <label for="level">Current education level</label>
+        <select id="level" required>
+          <option value="">Select</option>
+          <option value="class9-10">Class 9–10</option>
+          <option value="class11-12">Class 11–12</option>
+          <option value="diploma">Diploma / Polytechnic</option>
+          <option value="ug">Undergraduate</option>
+          <option value="pg">Postgraduate</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="income">Annual family income</label>
+        <select id="income" required>
+          <option value="">Select</option>
+          <option value="1">Below ₹1 lakh</option>
+          <option value="2">₹1–2 lakh</option>
+          <option value="2.5">₹2–2.5 lakh</option>
+          <option value="3">₹2.5–3 lakh</option>
+          <option value="5">₹3–5 lakh</option>
+          <option value="8">₹5–8 lakh</option>
+          <option value="9">Above ₹8 lakh</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="">Select</option>
+          <option value="general">General</option>
+          <option value="obc">OBC</option>
+          <option value="sc">SC</option>
+          <option value="st">ST</option>
+          <option value="minority">Minority</option>
+          <option value="ews">EWS</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="state">State</label>
+        <select id="state" required>
+          <option value="">Select</option>
+          <option value="tamil-nadu">Tamil Nadu</option>
+          <option value="other">Other state</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Applicable to you</label>
+        <span class="hint">Select all that apply — this is used only for matching, nothing is stored.</span>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="boy-child"> Boy student</label>
+          <label><input type="checkbox" id="girl-child"> Girl student</label>
+          <label><input type="checkbox" id="disability"> Person with disability</label>
+          <label><input type="checkbox" id="first-gen"> First-generation graduate</label>
+          <label><input type="checkbox" id="single-parent"> Single parent household</label>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="primary">Find my schemes</button>
+      <button type="button" class="reset-link" id="reset-btn">Clear form</button>
+    </div>
+  </form>
+
+  <section id="results-section">
+    <div class="results-header">
+      <h2>Schemes matched to you</h2>
+      <span class="results-count" id="results-count"></span>
+    </div>
+    <div id="results-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  Scheme data compiled from publicly available information on the National Scholarship Portal (scholarships.gov.in) and Tamil Nadu government sources for demonstration purposes. Amounts, deadlines and eligibility criteria change — always confirm on the official portal before applying. This tool does not collect or store any of the information you enter.
+</footer>
+
+<script>
+const SCHEMES = [
+  {
+    id:"css",
+    name:"Central Sector Scholarship Scheme (CSS)",
+    body:"Ministry of Education",
+    amount:"₹10,000–20,000/yr",
+    desc:"For meritorious students from economically weaker sections, covering undergraduate and postgraduate study. Awarded to top-percentile Class 12 scorers.",
+    link:"https://scholarships.gov.in",
+    check:(a)=> a.level==="ug" || a.level==="pg",
+    conditions:[
+      a=>a.income<=8,
+      a=>a.level==="ug"||a.level==="pg"
+    ],
+    reasonWhy: a=>`Family income ₹${a.income} lakh is within the ₹8 lakh ceiling, and you're at ${a.level.toUpperCase()} level.`
+  },
+  {
+    id:"post-matric-sc",
+    name:"Post-Matric Scholarship for SC Students",
+    body:"Ministry of Social Justice & Empowerment",
+    amount:"Tuition + maintenance allowance",
+    desc:"Covers tuition fees and a monthly maintenance allowance for SC students studying beyond Class 10.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="sc",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You're SC category at ${a.level.replace("-"," ")} level with family income under ₹2.5 lakh.`
+  },
+  {
+    id:"post-matric-st",
+    name:"Post-Matric Scholarship for ST Students",
+    body:"Ministry of Tribal Affairs",
+    amount:"Tuition + maintenance allowance",
+    desc:"Financial assistance covering tuition and living costs for ST students pursuing education after Class 10.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="st",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You're ST category at ${a.level.replace("-"," ")} level with family income under ₹2.5 lakh.`
+  },
+  {
+    id:"obc-post-matric",
+    name:"Post-Matric Scholarship for OBC Students",
+    body:"Ministry of Social Justice & Empowerment",
+    amount:"Up to ₹15,000/yr",
+    desc:"Supports OBC students financially for study beyond Class 10, disbursed directly to bank account.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="obc",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2
+    ],
+    reasonWhy: a=>`You're OBC category at ${a.level.replace("-"," ")} level with family income under ₹2 lakh.`
+  },
+  {
+    id:"minority-pre-matric",
+    name:"Pre-Matric Scholarship for Minorities",
+    body:"Ministry of Minority Affairs",
+    amount:"Up to ₹5,000/yr",
+    desc:"For minority community students in Class 1–10 to reduce dropout and support school-level education costs.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="minority",
+      a=>a.level==="class9-10",
+      a=>a.income<=2
+    ],
+    reasonWhy: a=>`You're from a minority community at Class 9–10 with family income under ₹2 lakh.`
+  },
+  {
+    id:"minority-post-matric",
+    name:"Post-Matric Scholarship for Minorities",
+    body:"Ministry of Minority Affairs",
+    amount:"Tuition + maintenance allowance",
+    desc:"Covers tuition and maintenance costs for minority community students studying Class 11 and above.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="minority",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2
+    ],
+    reasonWhy: a=>`You're from a minority community at ${a.level.replace("-"," ")} level with family income under ₹2 lakh.`
+  },
+  {
+    id:"aicte-pragati",
+    name:"AICTE Pragati Scholarship for Girls",
+    body:"All India Council for Technical Education",
+    amount:"₹50,000/yr",
+    desc:"For girl students in the first year of a technical diploma or degree programme approved by AICTE.",
+    link:"https://www.aicte-india.org/schemes/students-development-schemes",
+    conditions:[
+      a=>a.girlChild,
+      a=>["diploma","ug"].includes(a.level),
+      a=>a.income<=8
+    ],
+    reasonWhy: a=>`You're a girl student at ${a.level} level with family income under ₹8 lakh, matching Pragati's criteria.`
+  },
+  {
+    id:"aicte-saksham",
+    name:"AICTE Saksham Scholarship for Specially-Abled Students",
+    body:"All India Council for Technical Education",
+    amount:"₹50,000/yr",
+    desc:"Financial support for students with disabilities pursuing an AICTE-approved technical diploma or degree.",
+    link:"https://www.aicte-india.org/schemes/students-development-schemes",
+    conditions:[
+      a=>a.disability,
+      a=>["diploma","ug"].includes(a.level),
+      a=>a.income<=8
+    ],
+    reasonWhy: a=>`You identified as a person with disability at ${a.level} level with family income under ₹8 lakh.`
+  },
+  {
+    id:"ews-scheme",
+    name:"EWS Scholarship for Higher Education",
+    body:"Department of Higher Education",
+    amount:"₹8,000–12,000/yr",
+    desc:"For general-category students from economically weaker sections pursuing undergraduate courses.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="ews",
+      a=>a.level==="ug",
+      a=>a.income<=8
+    ],
+    reasonWhy: a=>`You're EWS category at undergraduate level with family income under ₹8 lakh.`
+  },
+  {
+    id:"tn-first-graduate",
+    name:"TN First Graduate Scholarship",
+    body:"Government of Tamil Nadu",
+    amount:"₹1,000–1,500/month",
+    desc:"Monthly stipend for the first person in a family to pursue higher education, awarded by the Tamil Nadu government.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>a.firstGen,
+      a=>["diploma","ug","pg"].includes(a.level)
+    ],
+    reasonWhy: a=>`You're a first-generation graduate in Tamil Nadu at ${a.level} level.`
+  },
+  {
+    id:"tn-moovalur",
+    name:"Moovalur Ramamirtham Ammaiyar Higher Education Scheme (TN)",
+    body:"Government of Tamil Nadu, Adi Dravidar Welfare",
+    amount:"Marriage-assistance linked education grant",
+    desc:"Supports SC/ST girl students in Tamil Nadu continuing higher education, administered by the Adi Dravidar Welfare Department.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>["sc","st"].includes(a.category),
+      a=>a.girlChild,
+      a=>["ug","pg"].includes(a.level)
+    ],
+    reasonWhy: a=>`You're an SC/ST girl student in Tamil Nadu at ${a.level} level.`
+  },
+  {
+    id:"single-girl-child",
+    name:"CBSE Single Girl Child Scholarship",
+    body:"Central Board of Secondary Education",
+    amount:"₹500/month",
+    desc:"For girls who are the single child of their parents, to continue Class 11–12 education.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.girlChild,
+      a=>a.level==="class11-12"
+    ],
+    reasonWhy: a=>`You're a girl student at Class 11–12 level, matching the Single Girl Child scheme.`
+  },
+  {
+    id:"national-means-cum-merit",
+    name:"National Means-cum-Merit Scholarship",
+    body:"Department of School Education & Literacy",
+    amount:"₹12,000/yr",
+    desc:"For meritorious students from economically weaker sections to prevent dropout at the secondary stage.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.level==="class9-10",
+      a=>a.income<=1.5
+    ],
+    reasonWhy: a=>`You're at Class 9–10 level with family income under ₹1.5 lakh.`
+  },
+  {
+    id:"top-class-sc",
+    name:"Top Class Education Scheme for SC Students",
+    body:"Ministry of Social Justice & Empowerment",
+    amount:"Full tuition + ₹2,220/month living allowance",
+    desc:"Covers full tuition, living allowance, books and computer costs for SC students admitted to premier institutions like IITs, IIMs, NITs and AIIMS.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="sc",
+      a=>["ug","pg"].includes(a.level),
+      a=>a.income<=6
+    ],
+    reasonWhy: a=>`You're SC category at ${a.level.toUpperCase()} level with family income under ₹6 lakh — matches Top Class criteria for premier-institute admits.`
+  },
+  {
+    id:"pm-yasasvi",
+    name:"PM YASASVI Scholarship (OBC/EBC/DNT)",
+    body:"Ministry of Social Justice & Empowerment",
+    amount:"₹75,000–1,25,000/yr",
+    desc:"Covers pre-matric and post-matric levels for OBC, Economically Backward Class and Denotified Tribe students, including top-class institution support.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="obc",
+      a=>["class9-10","class11-12","ug"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You're OBC category at ${a.level.replace("-"," ")} level with family income under ₹2.5 lakh.`
+  },
+  {
+    id:"national-overseas-sc",
+    name:"National Overseas Scholarship for SC/ST Students",
+    body:"Ministry of Social Justice & Empowerment / Ministry of Tribal Affairs",
+    amount:"Full funding for study abroad",
+    desc:"Funds Masters and PhD study abroad for SC and ST students, covering tuition, living costs and travel.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>["sc","st"].includes(a.category),
+      a=>a.level==="pg",
+      a=>a.income<=6
+    ],
+    reasonWhy: a=>`You're ${a.category.toUpperCase()} category at postgraduate level with family income under ₹6 lakh.`
+  },
+  {
+    id:"national-fellowship-sc",
+    name:"National Fellowship for SC Students (M.Phil/PhD)",
+    body:"UGC / Ministry of Social Justice & Empowerment",
+    amount:"₹31,000–35,000/month",
+    desc:"Monthly fellowship for SC students pursuing full-time M.Phil or PhD in Sciences, Humanities or Social Sciences.",
+    link:"https://ugc.gov.in",
+    conditions:[
+      a=>a.category==="sc",
+      a=>a.level==="pg"
+    ],
+    reasonWhy: a=>`You're SC category at postgraduate level, eligible to apply for the research fellowship track.`
+  },
+  {
+    id:"national-fellowship-obc",
+    name:"National Fellowship for OBC Students (M.Phil/PhD)",
+    body:"UGC / Ministry of Social Justice & Empowerment",
+    amount:"₹25,000–28,000/month",
+    desc:"Monthly fellowship supporting OBC students in full-time M.Phil or PhD programmes at recognised universities.",
+    link:"https://ugc.gov.in",
+    conditions:[
+      a=>a.category==="obc",
+      a=>a.level==="pg"
+    ],
+    reasonWhy: a=>`You're OBC category at postgraduate level, eligible to apply for the research fellowship track.`
+  },
+  {
+    id:"maulana-azad-minority",
+    name:"Maulana Azad National Fellowship for Minorities",
+    body:"Ministry of Minority Affairs",
+    amount:"Monthly fellowship + contingency grant",
+    desc:"Supports minority community students pursuing M.Phil or PhD with a monthly stipend and annual contingency grant.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="minority",
+      a=>a.level==="pg"
+    ],
+    reasonWhy: a=>`You're from a minority community at postgraduate level, eligible for this research fellowship.`
+  },
+  {
+    id:"merit-cum-means-minority",
+    name:"Merit-cum-Means Scholarship for Minorities",
+    body:"Ministry of Minority Affairs",
+    amount:"Tuition + maintenance allowance",
+    desc:"For minority students in professional and technical undergraduate/postgraduate courses, based on merit and family income.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="minority",
+      a=>["ug","pg"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You're from a minority community at ${a.level.toUpperCase()} level in a professional course, income under ₹2.5 lakh.`
+  },
+  {
+    id:"pg-indira-gandhi-single-girl",
+    name:"PG Indira Gandhi Scholarship for Single Girl Child",
+    body:"University Grants Commission",
+    amount:"₹36,200/yr",
+    desc:"For a single girl child (no siblings) pursuing full-time postgraduate study at a recognised university.",
+    link:"https://ugc.gov.in",
+    conditions:[
+      a=>a.girlChild,
+      a=>a.level==="pg"
+    ],
+    reasonWhy: a=>`You're a girl student at postgraduate level, matching the single girl child criteria (verify sibling status on the portal).`
+  },
+  {
+    id:"post-doctoral-women",
+    name:"UGC Post-Doctoral Fellowship for Women",
+    body:"University Grants Commission",
+    amount:"₹38,800–46,500/month",
+    desc:"Supports unemployed women PhD holders to pursue advanced research, with a 5-year tenure and contingency grant.",
+    link:"https://ugc.gov.in",
+    conditions:[
+      a=>a.girlChild,
+      a=>a.level==="pg"
+    ],
+    reasonWhy: a=>`You're at postgraduate level and identify as a woman researcher — check PhD-completion eligibility on the portal.`
+  },
+  {
+    id:"disability-pre-matric",
+    name:"Pre-Matric Scholarship for Students with Disabilities",
+    body:"Department of Empowerment of Persons with Disabilities",
+    amount:"Up to ₹6,000/yr",
+    desc:"Financial support for students with disabilities studying in Class 1–10, covering books, uniforms and incidentals.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.disability,
+      a=>["class9-10"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You identified as a person with disability at Class 9–10 level with income under ₹2.5 lakh.`
+  },
+  {
+    id:"disability-post-matric",
+    name:"Post-Matric Scholarship for Students with Disabilities",
+    body:"Department of Empowerment of Persons with Disabilities",
+    amount:"Tuition + maintenance allowance",
+    desc:"Covers tuition fees and monthly maintenance for students with disabilities studying Class 11 and above.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.disability,
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You identified as a person with disability at ${a.level.replace("-"," ")} level with income under ₹2.5 lakh.`
+  },
+  {
+    id:"ews-pre-matric",
+    name:"Pre-Matric Scholarship for EWS Students",
+    body:"Department of School Education & Literacy",
+    amount:"Up to ₹5,000/yr",
+    desc:"Supports general-category economically weaker section students at the school level to prevent dropout.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="ews",
+      a=>a.level==="class9-10",
+      a=>a.income<=1
+    ],
+    reasonWhy: a=>`You're EWS category at Class 9–10 level with family income under ₹1 lakh.`
+  },
+  {
+    id:"inspire-scholarship",
+    name:"INSPIRE Scholarship for Science Students",
+    body:"Department of Science & Technology",
+    amount:"₹80,000/yr",
+    desc:"For top-performing students pursuing a Bachelor's or integrated Master's degree in natural or basic sciences.",
+    link:"https://online-inspire.gov.in",
+    conditions:[
+      a=>a.level==="ug"
+    ],
+    reasonWhy: a=>`You're at undergraduate level — INSPIRE is merit-based on Class 12 science percentile, worth checking regardless of income/category.`
+  },
+  {
+    id:"tn-adi-dravidar-post-matric",
+    name:"TN Adi Dravidar & Tribal Welfare Post-Matric Scholarship",
+    body:"Government of Tamil Nadu",
+    amount:"Tuition + maintenance allowance",
+    desc:"State-run scholarship for SC/ST students in Tamil Nadu studying Class 11 and above, run alongside the central scheme.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>["sc","st"].includes(a.category),
+      a=>["class11-12","diploma","ug","pg"].includes(a.level)
+    ],
+    reasonWhy: a=>`You're ${a.category.toUpperCase()} category in Tamil Nadu at ${a.level.replace("-"," ")} level.`
+  },
+  {
+    id:"tn-bc-mbc-scholarship",
+    name:"TN BC/MBC Post-Matric Scholarship",
+    body:"Government of Tamil Nadu, BC/MBC Welfare Department",
+    amount:"Tuition + maintenance allowance",
+    desc:"For Backward Class and Most Backward Class students in Tamil Nadu pursuing education beyond Class 10.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>a.category==="obc",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2.5
+    ],
+    reasonWhy: a=>`You're OBC category in Tamil Nadu at ${a.level.replace("-"," ")} level, income under ₹2.5 lakh.`
+  },
+  {
+    id:"tn-minority-welfare",
+    name:"TN Minority Welfare Educational Assistance",
+    body:"Government of Tamil Nadu, Minorities Welfare Department",
+    amount:"₹1,000–5,000/yr",
+    desc:"State-level financial assistance for minority community students in Tamil Nadu, alongside the central minority scheme.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>a.category==="minority",
+      a=>["class9-10","class11-12","diploma","ug"].includes(a.level)
+    ],
+    reasonWhy: a=>`You're from a minority community in Tamil Nadu at ${a.level.replace("-"," ")} level.`
+  },
+  {
+    id:"tn-disabled-welfare",
+    name:"TN Scholarship for Differently-Abled Students",
+    body:"Government of Tamil Nadu, Welfare of Differently Abled Department",
+    amount:"₹1,500–3,000/yr",
+    desc:"State assistance for students with disabilities in Tamil Nadu, supplementing the central disability scholarship.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>a.disability
+    ],
+    reasonWhy: a=>`You identified as a person with disability and are studying in Tamil Nadu.`
+  },
+  {
+    id:"tn-orphan-scheme",
+    name:"TN Educational Assistance for Single-Parent/Orphan Students",
+    body:"Government of Tamil Nadu, Social Welfare Department",
+    amount:"₹1,000–2,000/month",
+    desc:"Monthly assistance for students from single-parent households or without parental support, studying in Tamil Nadu.",
+    link:"https://www.tn.gov.in",
+    conditions:[
+      a=>a.state==="tamil-nadu",
+      a=>a.singleParent
+    ],
+    reasonWhy: a=>`You indicated a single-parent household and are studying in Tamil Nadu.`
+  },
+  {
+    id:"ambedkar-ebc",
+    name:"Dr. Ambedkar Post-Matric Scholarship for EBC/OBC",
+    body:"Ministry of Social Justice & Empowerment",
+    amount:"Tuition + maintenance",
+    desc:"For Economically Backward Class and OBC students beyond Class 10, administered at the state level in several states.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="obc",
+      a=>["class11-12","diploma","ug","pg"].includes(a.level),
+      a=>a.income<=2
+    ],
+    reasonWhy: a=>`You're OBC category at ${a.level.replace("-"," ")} level with family income under ₹2 lakh.`
+  },
+  {
+    id:"minority-merit-scholarship",
+    name:"Begum Hazrat Mahal National Scholarship (Minority Girls)",
+    body:"Maulana Azad Education Foundation",
+    amount:"₹5,000–12,000/yr",
+    desc:"For minority community girl students studying Class 9 to postgraduate level, to reduce female dropout.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="minority",
+      a=>a.girlChild,
+      a=>["class9-10","class11-12","diploma","ug","pg"].includes(a.level)
+    ],
+    reasonWhy: a=>`You're a girl student from a minority community at ${a.level.replace("-"," ")} level.`
+  },
+  {
+    id:"post-matric-general-merit",
+    name:"Central Sector Scheme of Scholarship for College Students (General Merit)",
+    body:"Department of Higher Education",
+    amount:"₹10,000–20,000/yr",
+    desc:"Merit scholarship for general-category students who scored in the top percentile of Class 12 board exams.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.category==="general",
+      a=>a.level==="ug",
+      a=>a.income<=8
+    ],
+    reasonWhy: a=>`You're general category at undergraduate level with family income under ₹8 lakh.`
+  },
+  {
+    id:"prime-minister-scholarship-boys-girls",
+    name:"Prime Minister's Scholarship Scheme (Wards of Ex-Servicemen/Police)",
+    body:"Ministry of Defence / Ministry of Home Affairs",
+    amount:"₹2,500/month (boys), ₹3,000/month (girls)",
+    desc:"For sons and daughters of ex-servicemen, CAPF, State Police and Assam Rifles personnel, pursuing professional degree courses like engineering, medicine, MBA and MCA. Boys and girls are paid at set separate monthly rates.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.level==="ug"
+    ],
+    reasonWhy: a=>`You're at undergraduate level — this applies if a parent served in the Armed Forces, CAPF or Police; confirm on the portal. Boys receive ₹2,500/month, girls ₹3,000/month.`
+  },
+  {
+    id:"post-ssc-scholarship-boys",
+    name:"Post-SSC Scholarship for Boys",
+    body:"State Backward Classes Welfare Department",
+    amount:"₹1,000–2,000/month",
+    desc:"A state-run scholarship specifically for boy students who have passed Class 10, covering diploma and undergraduate study, with a lower income ceiling for rural applicants.",
+    link:"https://scholarships.gov.in",
+    conditions:[
+      a=>a.boyChild,
+      a=>["diploma","ug"].includes(a.level),
+      a=>a.income<=2
+    ],
+    reasonWhy: a=>`You're a boy student at ${a.level} level with family income under ₹2 lakh.`
+  },
+  {
+    id:"vidyalakshmi-education-loan",
+    name:"Vidyalakshmi Collateral-Free Education Loan with Interest Subsidy",
+    body:"Department of Financial Services (via 38+ national banks)",
+    amount:"Up to ₹7.5 lakh collateral-free, with interest subsidy",
+    desc:"Not a scholarship but a single-window loan portal — boys from EWS, OBC, SC and ST backgrounds particularly benefit from the interest subsidy during the study period for professional courses.",
+    link:"https://www.vidyalakshmi.co.in",
+    conditions:[
+      a=>a.boyChild,
+      a=>["ug","pg"].includes(a.level),
+      a=>a.income<=4.5
+    ],
+    reasonWhy: a=>`You're a boy student at ${a.level.toUpperCase()} level with family income under ₹4.5 lakh, matching the interest-subsidy income band.`
+  },
+];
+
+const form = document.getElementById('scheme-form');
+const resultsSection = document.getElementById('results-section');
+const resultsList = document.getElementById('results-list');
+const resultsCount = document.getElementById('results-count');
+
+document.getElementById('stat-total').textContent = SCHEMES.length;
+
+function getAnswers(){
+  return {
+    level: document.getElementById('level').value,
+    income: parseFloat(document.getElementById('income').value),
+    category: document.getElementById('category').value,
+    state: document.getElementById('state').value,
+    girlChild: document.getElementById('girl-child').checked,
+    boyChild: document.getElementById('boy-child').checked,
+    disability: document.getElementById('disability').checked,
+    firstGen: document.getElementById('first-gen').checked,
+    singleParent: document.getElementById('single-parent').checked,
+  };
+}
+
+function evaluate(scheme, a){
+  const results = scheme.conditions.map(fn=>{
+    try { return !!fn(a); } catch(e){ return false; }
+  });
+  const passed = results.filter(Boolean).length;
+  return { eligible: passed === results.length, passed, total: results.length };
+}
+
+function renderScheme(scheme, a){
+  const div = document.createElement('div');
+  div.className = 'scheme';
+  div.innerHTML = `
+    <h3 class="scheme-name">${scheme.name}</h3>
+    <span class="scheme-amount">${scheme.amount}</span>
+    <div class="scheme-meta"><span>${scheme.body}</span></div>
+    <p class="scheme-desc">${scheme.desc}</p>
+    <p class="scheme-why">${scheme.reasonWhy(a)}</p>
+    <div class="scheme-actions"><a href="${scheme.link}" target="_blank" rel="noopener">View on official portal →</a></div>
+  `;
+  return div;
+}
+
+function renderCloseMatch(scheme, gap){
+  const div = document.createElement('div');
+  div.className = 'close-scheme';
+  div.innerHTML = `<div class="name">${scheme.name}</div><div class="reason">${gap}</div>`;
+  return div;
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const a = getAnswers();
+
+  const eligible = [];
+  const close = [];
+
+  SCHEMES.forEach(scheme=>{
+    const { eligible: isEligible, passed, total } = evaluate(scheme, a);
+    if(isEligible){
+      eligible.push(scheme);
+    } else if(passed >= total - 1 && passed > 0){
+      close.push(scheme);
+    }
+  });
+
+  resultsList.innerHTML = '';
+
+  if(eligible.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML = `
+      <h3>No exact matches yet</h3>
+      <p>Based on what you entered, none of the ${SCHEMES.length} schemes in this list fully match. Scheme criteria change often — it's worth checking the official portal directly, and revisiting this list periodically.</p>
+    `;
+    resultsList.appendChild(empty);
+  } else {
+    eligible.forEach(scheme=> resultsList.appendChild(renderScheme(scheme, a)));
+  }
+
+  if(close.length > 0){
+    const wrap = document.createElement('div');
+    wrap.className = 'close-matches';
+    wrap.innerHTML = `<h3>Close, but not quite</h3><p class="hint">You meet most criteria for these — worth double-checking directly.</p>`;
+    close.forEach(scheme=>{
+      wrap.appendChild(renderCloseMatch(scheme, "Missing one eligibility condition — check exact criteria on the official portal."));
+    });
+    resultsList.appendChild(wrap);
+  }
+
+  resultsCount.textContent = `${eligible.length} of ${SCHEMES.length} matched`;
+  resultsSection.style.display = 'block';
+  resultsSection.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('reset-btn').addEventListener('click', function(){
+  form.reset();
+  resultsSection.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
